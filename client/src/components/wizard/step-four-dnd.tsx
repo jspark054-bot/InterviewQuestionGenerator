@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Copy, Download, Plus, Edit, Trash2, RotateCcw, HandHeart, UserCheck, SearchCode, Users, GripVertical } from "lucide-react";
+import { ArrowLeft, Copy, Download, Plus, Edit, Trash2, RotateCcw, HandHeart, UserCheck, SearchCode, Users, GripVertical, Home } from "lucide-react";
 import { GeneratedQuestionnaire, Question, CATEGORY_INFO } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
@@ -32,6 +32,7 @@ interface StepFourDndProps {
   isLoading: boolean;
   onRegenerate: () => void;
   onPrev: () => void;
+  onReturnToStart: () => void;
 }
 
 const categoryIcons = {
@@ -196,7 +197,7 @@ function SortableCategoryBlock({
   );
 }
 
-export function StepFourDnd({ questionnaire, isLoading, onRegenerate, onPrev }: StepFourDndProps) {
+export function StepFourDnd({ questionnaire, isLoading, onRegenerate, onPrev, onReturnToStart }: StepFourDndProps) {
   const [editingQuestion, setEditingQuestion] = useState<Question | null>(null);
   const [addingToCategory, setAddingToCategory] = useState<string | null>(null);
   const [questions, setQuestions] = useState<GeneratedQuestionnaire | null>(null);
@@ -434,6 +435,18 @@ export function StepFourDnd({ questionnaire, isLoading, onRegenerate, onPrev }: 
                 TXT 다운로드
               </Button>
             </div>
+          </div>
+          
+          {/* Return to Start Button */}
+          <div className="flex justify-center mt-6 pt-4 border-t border-gray-100">
+            <Button 
+              variant="ghost" 
+              onClick={onReturnToStart}
+              className="text-gray-600 hover:text-primary hover:bg-gray-50"
+            >
+              <Home className="mr-2" size={16} />
+              처음으로 돌아가기
+            </Button>
           </div>
         </CardContent>
       </Card>

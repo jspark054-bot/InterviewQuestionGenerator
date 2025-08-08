@@ -62,6 +62,13 @@ export default function Home() {
     }
   };
 
+  const handleReturnToStart = () => {
+    setCurrentStep(1);
+    setSelectedPurposes([]);
+    setFormData({});
+    setQuestionnaire(null);
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 font-korean">
       {/* Header */}
@@ -118,6 +125,7 @@ export default function Home() {
             isLoading={generateMutation.isPending}
             onRegenerate={handleRegenerate}
             onPrev={handlePrevStep}
+            onReturnToStart={handleReturnToStart}
           />
         )}
       </main>
