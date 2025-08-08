@@ -6,10 +6,9 @@ interface StepIndicatorProps {
 }
 
 const steps = [
-  { number: 1, title: "인터뷰 목적" },
-  { number: 2, title: "세부 목표" },
-  { number: 3, title: "상세 정보" },
-  { number: 4, title: "질문지 생성" },
+  { number: 1, title: "인터뷰 목적/세부 목표" },
+  { number: 2, title: "상세 정보" },
+  { number: 3, title: "질문지 결과" },
 ];
 
 export function StepIndicator({ currentStep, totalSteps }: StepIndicatorProps) {
