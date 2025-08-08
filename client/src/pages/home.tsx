@@ -24,7 +24,7 @@ export default function Home() {
     },
     onSuccess: (data) => {
       setQuestionnaire(data.questionnaire);
-      setCurrentStep(3);
+      // Step은 이미 handleStepTwoNext에서 설정됨
     },
     onError: (error) => {
       toast({
@@ -46,6 +46,7 @@ export default function Home() {
     };
     
     setFormData(completeFormData);
+    setCurrentStep(3); // 즉시 로딩 화면으로 이동
     generateMutation.mutate(completeFormData);
   };
 
