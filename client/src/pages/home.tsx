@@ -2,10 +2,9 @@ import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { StepIndicator } from "@/components/wizard/step-indicator";
-import { StepOne } from "@/components/wizard/step-one";
-import { StepTwo } from "@/components/wizard/step-two";
+import { StepOneIntegrated } from "@/components/wizard/step-one-integrated";
 import { StepThree } from "@/components/wizard/step-three";
-import { StepFour } from "@/components/wizard/step-four";
+import { StepFourDnd } from "@/components/wizard/step-four-dnd";
 import { Bot, HelpCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GeneratedQuestionnaire, QuestionnaireFormData } from "@/lib/types";
@@ -13,8 +12,7 @@ import { useToast } from "@/hooks/use-toast";
 
 export default function Home() {
   const [currentStep, setCurrentStep] = useState(1);
-  const [purpose, setPurpose] = useState("");
-  const [detailedGoal, setDetailedGoal] = useState("");
+  const [selectedPurposes, setSelectedPurposes] = useState<string[]>([]);
   const [formData, setFormData] = useState<Partial<QuestionnaireFormData>>({});
   const [questionnaire, setQuestionnaire] = useState<GeneratedQuestionnaire | null>(null);
   const { toast } = useToast();
@@ -26,7 +24,7 @@ export default function Home() {
     },
     onSuccess: (data) => {
       setQuestionnaire(data.questionnaire);
-      setCurrentStep(4);
+      setCurrentStep(3);
     },
     onError: (error) => {
       toast({
@@ -38,18 +36,12 @@ export default function Home() {
   });
 
   const handleStepOneNext = () => {
-    setDetailedGoal(""); // Reset detailed goal when purpose changes
     setCurrentStep(2);
   };
 
-  const handleStepTwoNext = () => {
-    setCurrentStep(3);
-  };
-
-  const handleStepThreeNext = (data: any) => {
+  const handleStepTwoNext = (data: any) => {
     const completeFormData: QuestionnaireFormData = {
-      purpose: purpose as "discovery" | "validation",
-      detailedGoal,
+      purposes: selectedPurposes,
       ...data,
     };
     
@@ -64,7 +56,7 @@ export default function Home() {
   };
 
   const handleRegenerate = () => {
-    if (formData.purpose && formData.detailedGoal) {
+    if (formData.purposes && formData.purposes.length > 0) {
       generateMutation.mutate(formData as QuestionnaireFormData);
     }
   };
@@ -100,37 +92,27 @@ export default function Home() {
 
       {/* Main Content */}
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <StepIndicator currentStep={currentStep} totalSteps={4} />
+        <StepIndicator currentStep={currentStep} totalSteps={3} />
 
         {currentStep === 1 && (
-          <StepOne
-            selectedPurpose={purpose}
-            onPurposeChange={setPurpose}
+          <StepOneIntegrated
+            selectedPurposes={selectedPurposes}
+            onPurposesChange={setSelectedPurposes}
             onNext={handleStepOneNext}
           />
         )}
 
         {currentStep === 2 && (
-          <StepTwo
-            purpose={purpose}
-            selectedGoal={detailedGoal}
-            onGoalChange={setDetailedGoal}
-            onNext={handleStepTwoNext}
-            onPrev={handlePrevStep}
-          />
-        )}
-
-        {currentStep === 3 && (
           <StepThree
             formData={formData}
-            onFormDataChange={handleStepThreeNext}
+            onFormDataChange={handleStepTwoNext}
             onNext={() => {}} // Handled by onFormDataChange
             onPrev={handlePrevStep}
           />
         )}
 
-        {currentStep === 4 && (
-          <StepFour
+        {currentStep === 3 && (
+          <StepFourDnd
             questionnaire={questionnaire}
             isLoading={generateMutation.isPending}
             onRegenerate={handleRegenerate}

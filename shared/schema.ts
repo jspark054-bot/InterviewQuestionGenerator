@@ -4,8 +4,7 @@ import { z } from "zod";
 
 export const questionnaires = pgTable("questionnaires", {
   id: serial("id").primaryKey(),
-  purpose: text("purpose").notNull(), // "discovery" or "validation"
-  detailedGoal: text("detailed_goal").notNull(),
+  purposes: text("purposes").array().notNull(), // Array of selected goals
   projectOverview: text("project_overview").notNull(),
   targetUser: text("target_user").notNull(),
   serviceType: text("service_type").notNull(), // "b2c" or "b2b"
@@ -24,8 +23,7 @@ export type Questionnaire = typeof questionnaires.$inferSelect;
 
 // Types for the questionnaire generation request
 export const questionnaireRequestSchema = z.object({
-  purpose: z.enum(["discovery", "validation"]),
-  detailedGoal: z.string().min(1),
+  purposes: z.array(z.string()).min(1, "최소 1개의 목표를 선택해주세요").max(3, "최대 3개까지 선택 가능합니다"),
   projectOverview: z.string().min(1),
   targetUser: z.string().min(1),
   serviceType: z.enum(["b2c", "b2b"]),
